@@ -2205,32 +2205,90 @@ button {
   animation: page-rise 0.4s var(--ease) backwards;
 }
 
-/* List rows fade in together when a table mounts, so navigating between
-   pages never pops a wall of rows into place. Opacity only — geometry is
-   untouched, so layout checks and print output stay exactly as before. */
-@keyframes row-in {
+/* ---------- Lazy reveal (html.js-reveal is set in index.html) ----------
+   Blocks under .page stay hidden until they scroll into view, then enter
+   with a blur+rise; rows inside a revealed block wave in with a capped
+   stagger so long tables settle fast instead of one row at a time.
+   Geometry is untouched, so layout checks and print output stay as before. */
+
+html.js-reveal .page > *:not(.page-header):not(.fab):not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  animation: none;
+}
+
+html.js-reveal .page > .is-in:not(.page-header):not(.fab) {
+  animation: reveal-in 0.6s var(--ease) var(--rd, 0ms) backwards;
+}
+
+@keyframes reveal-in {
   from {
     opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
 
-.cl-table tbody tr,
-.history-table tbody tr,
-.au-table tbody tr,
-.db-inv tbody tr,
-.db-act tbody tr {
-  animation: row-in 0.3s ease backwards;
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
+html.js-reveal .page .is-in tbody tr {
+  animation: row-in 0.32s var(--ease) backwards;
+}
+
+html.js-reveal .page .is-in tbody tr:nth-child(1) { animation-delay: 0.03s; }
+html.js-reveal .page .is-in tbody tr:nth-child(2) { animation-delay: 0.06s; }
+html.js-reveal .page .is-in tbody tr:nth-child(3) { animation-delay: 0.09s; }
+html.js-reveal .page .is-in tbody tr:nth-child(4) { animation-delay: 0.12s; }
+html.js-reveal .page .is-in tbody tr:nth-child(5) { animation-delay: 0.15s; }
+html.js-reveal .page .is-in tbody tr:nth-child(6) { animation-delay: 0.18s; }
+html.js-reveal .page .is-in tbody tr:nth-child(n + 7) { animation-delay: 0.21s; }
+
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc {
+  animation: rise-in 0.42s var(--ease) backwards;
+}
+
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(1) { animation-delay: 0.05s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(2) { animation-delay: 0.1s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(3) { animation-delay: 0.15s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(4) { animation-delay: 0.2s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(5) { animation-delay: 0.25s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(6) { animation-delay: 0.3s; }
+html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc:nth-child(n + 7) { animation-delay: 0.35s; }
+
+.dropdown-menu .dropdown-item {
+  animation: notif-in 0.26s var(--ease) backwards;
+}
+
+.dropdown-menu .dropdown-item:nth-child(1) { animation-delay: 0.03s; }
+.dropdown-menu .dropdown-item:nth-child(2) { animation-delay: 0.06s; }
+.dropdown-menu .dropdown-item:nth-child(3) { animation-delay: 0.09s; }
+.dropdown-menu .dropdown-item:nth-child(4) { animation-delay: 0.12s; }
+.dropdown-menu .dropdown-item:nth-child(5) { animation-delay: 0.15s; }
+.dropdown-menu .dropdown-item:nth-child(6) { animation-delay: 0.18s; }
+.dropdown-menu .dropdown-item:nth-child(n + 7) { animation-delay: 0.21s; }
+
 @media print {
-  .cl-table tbody tr,
-  .history-table tbody tr,
-  .au-table tbody tr,
-  .db-inv tbody tr,
-  .db-act tbody tr {
+  html.js-reveal .page > *,
+  html.js-reveal .page .is-in tbody tr,
+  html.js-reveal :is(.is-in .statc-row, .statc-row.is-in) .statc {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
     animation: none !important;
   }
 }

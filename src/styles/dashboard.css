@@ -147,6 +147,10 @@
 .db-metrics > .statc:nth-child(5) { animation: rise-in 0.42s ease backwards; animation-delay: 0.25s; }
 .db-metrics > .statc:nth-child(6) { animation: rise-in 0.42s ease backwards; animation-delay: 0.3s; }
 
+html.js-reveal .db-section:not(.is-in) .db-metrics > .statc {
+  animation: none;
+}
+
 .db-metric__value--money {
   font-size: 17px;
 }
