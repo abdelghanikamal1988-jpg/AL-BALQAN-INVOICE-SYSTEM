@@ -88,6 +88,29 @@
   padding-top: 4px;
 }
 
+/* Nav sections fade in one after another the first time the shell mounts. */
+.sidebar__group {
+  animation: nav-in 0.4s var(--ease) backwards;
+}
+
+.sidebar__group:nth-child(1) { animation-delay: 0.05s; }
+.sidebar__group:nth-child(2) { animation-delay: 0.1s; }
+.sidebar__group:nth-child(3) { animation-delay: 0.15s; }
+.sidebar__group:nth-child(4) { animation-delay: 0.2s; }
+.sidebar__group:nth-child(5) { animation-delay: 0.25s; }
+.sidebar__group:nth-child(n + 6) { animation-delay: 0.3s; }
+
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .sidebar__link {
   display: flex;
   align-items: center;
@@ -103,13 +126,18 @@
   text-align: start;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
 }
 
 .sidebar__link:hover {
   background: var(--hover);
   color: var(--text);
   text-decoration: none;
+}
+
+.sidebar__link:active {
+  transform: scale(0.98);
 }
 
 .sidebar__link.is-active {
@@ -160,6 +188,7 @@
   line-height: 20px;
   text-align: center;
   flex: 0 0 auto;
+  animation: badge-pop 0.34s var(--ease) backwards;
 }
 
 .sidebar__foot {

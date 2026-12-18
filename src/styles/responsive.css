@@ -15,7 +15,7 @@
 @keyframes modal-sheet {
   from {
     transform: translateY(18px);
-    opacity: 0.6;
+    opacity: 0;
   }
   to {
     transform: none;
@@ -270,7 +270,7 @@
     flex: 0 0 auto;
     width: min(var(--sidebar-w), 85vw);
     transform: translateX(-101%);
-    transition: transform 0.22s ease;
+    transition: transform var(--dur) var(--ease-out);
     z-index: 360;
     box-shadow: none;
     padding-bottom: env(safe-area-inset-bottom);
@@ -297,7 +297,7 @@
     inset: 0;
     z-index: 350;
     background: rgba(20, 20, 20, 0.4);
-    animation: fade-in 0.15s ease;
+    animation: fade-in 0.2s ease;
   }
 }
 
@@ -939,7 +939,7 @@
     max-width: 100%;
     max-height: 92dvh;
     border-radius: 18px 18px 0 0;
-    animation: modal-sheet 0.22s ease;
+    animation: modal-sheet 0.3s var(--ease);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 

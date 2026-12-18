@@ -28,6 +28,13 @@
   /* Safe-area helpers */
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
+
+  /* Motion scale — one pace for the whole app: quick feedback on press,
+     a settled pace for panels/menus, slow for page-level entrances. */
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 340ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Universal border-box so paddings/borders never blow up widths. */

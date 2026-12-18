@@ -164,6 +164,10 @@
   white-space: nowrap;
 }
 
+.history-table tbody tr {
+  transition: background-color var(--dur-fast) ease;
+}
+
 .history-table tbody tr:hover {
   background: var(--hover);
 }
