@@ -1,6 +1,7 @@
 const BATCH_STEP_MS = 70;
 const BATCH_CAP_MS = 350;
 const SKIP = '.page-header, .fab';
+const RETRY_MS = [1000, 3000, 7000];
 
 let observer = null;
 
@@ -17,19 +18,25 @@ function unwatch(el) {
   observer.unobserve(el);
 }
 
+function watchPage(page) {
+  page.querySelectorAll(':scope > *').forEach(watch);
+}
+
 function scan(node) {
   if (!(node instanceof Element)) return;
-  if (node.matches('.page')) {
-    node.querySelectorAll(':scope > *').forEach(watch);
-    return;
-  }
   if (node.parentElement && node.parentElement.classList.contains('page')) watch(node);
+  if (node.matches('.page')) watchPage(node);
+  node.querySelectorAll('.page').forEach(watchPage);
 }
 
 function unscan(node) {
   if (!(node instanceof Element)) return;
   unwatch(node);
-  if (node.matches('.page')) node.querySelectorAll(':scope > *').forEach(unwatch);
+  node.querySelectorAll('[data-reveal-done]').forEach(unwatch);
+}
+
+function rescan() {
+  document.querySelectorAll('.page').forEach(watchPage);
 }
 
 function reveal(entries) {
@@ -54,7 +61,7 @@ export function initReveal() {
     threshold: 0,
   });
 
-  document.querySelectorAll('.page').forEach(scan);
+  rescan();
 
   new MutationObserver((muts) => {
     for (const m of muts) {
@@ -62,4 +69,7 @@ export function initReveal() {
       m.removedNodes.forEach(unscan);
     }
   }).observe(document.body, { childList: true, subtree: true });
+
+  RETRY_MS.forEach((ms) => setTimeout(rescan, ms));
+  window.addEventListener('hashchange', () => setTimeout(rescan, 80));
 }
