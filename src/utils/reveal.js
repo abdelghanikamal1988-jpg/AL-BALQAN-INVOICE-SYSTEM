@@ -7,7 +7,7 @@ let observer = null;
 
 function watch(el) {
   if (!(el instanceof Element) || el.matches(SKIP)) return;
-  if (el.dataset.revealDone || el.classList.contains('is-in')) return;
+  if (el.classList.contains('is-in')) return;
   el.dataset.revealDone = '1';
   observer.observe(el);
 }
@@ -39,6 +39,18 @@ function rescan() {
   document.querySelectorAll('.page').forEach(watchPage);
 }
 
+function onMutation(m) {
+  if (m.type === 'attributes') {
+    const t = m.target;
+    if (!(t instanceof Element)) return;
+    if (t.parentElement && t.parentElement.classList.contains('page')) watch(t);
+    else if (t.matches('.page')) watchPage(t);
+    return;
+  }
+  m.addedNodes.forEach(scan);
+  m.removedNodes.forEach(unscan);
+}
+
 function reveal(entries) {
   const shown = entries.filter((e) => e.isIntersecting);
   shown.sort((a, b) =>
@@ -63,12 +75,12 @@ export function initReveal() {
 
   rescan();
 
-  new MutationObserver((muts) => {
-    for (const m of muts) {
-      m.addedNodes.forEach(scan);
-      m.removedNodes.forEach(unscan);
-    }
-  }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver((muts) => muts.forEach(onMutation)).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
 
   RETRY_MS.forEach((ms) => setTimeout(rescan, ms));
   window.addEventListener('hashchange', () => setTimeout(rescan, 80));
